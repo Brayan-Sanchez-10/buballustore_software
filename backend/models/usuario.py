@@ -24,6 +24,7 @@ class Usuario(Base):
     nombre: Mapped[str] = mapped_column(String(30))
     email: Mapped[str] = mapped_column(String(50), unique=True)
     telefono: Mapped[str] = mapped_column(String(30))
+    documento: Mapped[str] = mapped_column(String(30),) #A evaluar creo que se puede sacar tabla aparte
     contrasena_hash: Mapped[str] = mapped_column(String(255))
     rol: Mapped[Rol] = mapped_column(Enum(Rol))
     activo: Mapped[bool]
