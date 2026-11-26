@@ -20,14 +20,14 @@ class Rol(enum.Enum):
 class Usuario(Base):
     __tablename__ = "usuario"
 
-    id_usuario: Mapped[str] = mapped_column(String(40), primary_key=True)
+    id_usuario: Mapped[int] = mapped_column(primary_key=True)
     nombre: Mapped[str] = mapped_column(String(30))
     email: Mapped[str] = mapped_column(String(50), unique=True)
     telefono: Mapped[str] = mapped_column(String(30))
-    documento: Mapped[str] = mapped_column(String(30),) #A evaluar creo que se puede sacar tabla aparte
+    documento: Mapped[str] = mapped_column(String(30),)
     contrasena_hash: Mapped[str] = mapped_column(String(255))
     rol: Mapped[Rol] = mapped_column(Enum(Rol))
-    activo: Mapped[bool]
+    activo: Mapped[bool] = mapped_column(default=True)
     fecha_creacion: Mapped[datetime] = mapped_column(
         DateTime, default=lambda: datetime.now(timezone.utc)
     )

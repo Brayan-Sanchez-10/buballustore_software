@@ -1,15 +1,34 @@
+import enum
+from typing import TYPE_CHECKING
+
+from sqlalchemy import Enum, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from database.db import Base
-from sqlalchemy.orm import relationship
-from sqlalchemy import String, Enum, Numeric, DateTime, ForeignKey, Column
+
+if TYPE_CHECKING:
+    from models.pago import Pago
+    from models.usuario import Usuario
+    from models.venta import Venta
+    from models.gasto import Gasto
+    from models.compra import Compra
+
+
+class Cargo(enum.Enum):
+    jefe = "jefe"
+    empleado = "empleado"
 
 
 class Administrador(Base):
-    __tablename__ = "Administrador"
+    __tablename__ = "administrador"
 
-    id_usuario = Column(String(30), ForeignKey("Usuario.id_usuario"), primary_key = True, Ondelate = "CASCADE")
-    usuario_admin = Column(String(30), nullable= False)
-    contrasena_hash = Column(String(20), nullable=False)
-    estado_admin = Column(Enum("activo", "suspendido"), nullable=False)
+    id_usuario: Mapped[int] = mapped_column(
+        ForeignKey("usuario.id_usuario"), primary_key=True
+    )
+    cargo: Mapped[Cargo] = mapped_column(Enum(Cargo), default=Cargo.empleado)
 
-    venta = relationship("Venta", back_populates="administrador")
-    
+    usuario: Mapped["Usuario"] = relationship(back_populates="administrador")
+    ventas: Mapped[list["Venta"]] = relationship(back_populates="administrador")
+    pagos: Mapped[list["Pago"]] = relationship(back_populates="administrador")
+    gastos: Mapped[list["Gasto"]] = relationship(back_populates="administrador")
+    compras: Mapped[list["Compra"]] = relationship(back_populates="administrador")
