@@ -2,11 +2,11 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import Date, Enum, ForeignKey, Numeric, String
+from sqlalchemy import CheckConstraint, Date, Enum, ForeignKey, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.db import Base
-from models.pago import MetodoPago
+from models.enums import MetodoPago
 
 if TYPE_CHECKING:
     from models.administrador import Administrador
@@ -16,6 +16,7 @@ if TYPE_CHECKING:
 
 class Gasto(Base):
     __tablename__ = "gasto"
+    __table_args__ = (CheckConstraint("monto > 0", name="ck_gasto_monto"),)
 
     id_gasto: Mapped[int] = mapped_column(primary_key=True)
     id_categoria_gasto: Mapped[int] = mapped_column(ForeignKey("categoriagasto.id_categoria_gasto"))
@@ -29,6 +30,3 @@ class Gasto(Base):
     categoria_gasto: Mapped["CategoriaGasto"] = relationship(back_populates="gastos")
     proveedor: Mapped[Optional["Proveedor"]] = relationship(back_populates="gastos")
     administrador: Mapped["Administrador"] = relationship(back_populates="gastos")
-
-
-

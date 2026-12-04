@@ -1,7 +1,7 @@
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from sqlalchemy import ForeignKey, Numeric
+from sqlalchemy import CheckConstraint, ForeignKey, Numeric
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.db import Base
@@ -13,6 +13,10 @@ if TYPE_CHECKING:
 
 class DetalleCompra(Base):
     __tablename__ = "detallecompra"
+    __table_args__ = (
+        CheckConstraint("cantidad > 0", name="ck_detallecompra_cantidad"),
+        CheckConstraint("costo_unitario >= 0", name="ck_detallecompra_costo"),
+    )
 
     id_detalle_compra: Mapped[int] = mapped_column(primary_key=True)
     id_compra: Mapped[int] = mapped_column(ForeignKey("compra.id_compra"))

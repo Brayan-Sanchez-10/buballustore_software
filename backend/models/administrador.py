@@ -22,9 +22,7 @@ class Cargo(enum.Enum):
 class Administrador(Base):
     __tablename__ = "administrador"
 
-    id_usuario: Mapped[int] = mapped_column(
-        ForeignKey("usuario.id_usuario"), primary_key=True
-    )
+    id_usuario: Mapped[int] = mapped_column(ForeignKey("usuario.id_usuario"), primary_key=True)
     cargo: Mapped[Cargo] = mapped_column(Enum(Cargo), default=Cargo.empleado)
 
     usuario: Mapped["Usuario"] = relationship(back_populates="administrador")
